@@ -181,6 +181,14 @@ export function renderNetwork(data) {
     pinned = byId.get(picker.value) || null;
     highlight(pinned);
   });
+  // Other sections (the timeline) can ask the network to trace a skill.
+  document.addEventListener('trace-skill', (e) => {
+    const n = byId.get(e.detail);
+    if (!n) return;
+    pinned = n;
+    picker.value = n.id;
+    highlight(n);
+  });
 
   // ----- side panel -----
   const top = [...skills].sort((p, q) => q.links.length - p.links.length || p.name.localeCompare(q.name)).slice(0, 6);

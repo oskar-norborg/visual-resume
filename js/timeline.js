@@ -4,6 +4,8 @@ import { el, ym, todayIdx, endIdx, fmtRange, fmtDuration, monthCount, linkText, 
 
 export function renderTimeline(data, root) {
   const placeName = Object.fromEntries(data.places.map((p) => [p.id, p.name]));
+  const netSources = new Map((data.skill_network?.sources || []).map((s) => [s.id, s]));
+  const sourceFor = (item) => netSources.get(item.id) || netSources.get(item.id.replace(/-\d{4}$/, ''));
   const dated = data.timeline.filter((d) => d.start);
   const undated = data.timeline.filter((d) => !d.start); // TODO confirm: give these a start date
 
@@ -47,6 +49,18 @@ export function renderTimeline(data, root) {
 
     for (const item of [...items, ...extra]) lane.append(...row(item));
     root.append(lane);
+  }
+
+  // Skills this item used, taken from the skill network. Clicking one opens it in the network.
+  function skillChips(item) {
+    const src = sourceFor(item);
+    if (!src) return null;
+    return el('div', { class: 'tl-skills' },
+      el('span', { class: 'tl-skills-k' }, 'Skills used'),
+      ...src.skills.map((name) => el('a', {
+        class: 'chip chip--link', href: '#skills',
+        onclick: () => document.dispatchEvent(new CustomEvent('trace-skill', { detail: 's:' + name })),
+      }, name)));
   }
 
   function row(item) {
@@ -93,7 +107,8 @@ export function renderTimeline(data, root) {
     const details = el('div', { class: 'tl-details', id, hidden: true },
       el('p', { class: 'tl-facts' }, facts.join(' · ')),
       el('ul', {}, ...item.details.map((t) => el('li', {}, t))),
-      item.links ? el('p', { class: 'tl-links' }, ...item.links.map((u) => el('a', { href: u, target: '_blank', rel: 'noopener' }, linkText(u)))) : null
+      item.links ? el('p', { class: 'tl-links' }, ...item.links.map((u) => el('a', { href: u, target: '_blank', rel: 'noopener' }, linkText(u)))) : null,
+      skillChips(item)
     );
 
     const toggle = () => {
