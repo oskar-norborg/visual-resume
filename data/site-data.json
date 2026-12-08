@@ -129,7 +129,7 @@
       "title": "MBA, Business Analytics concentration",
       "org": "Palm Beach Atlantic University, Rinker College of Business", "place": "wpb_pba",
       "start": "2026-08", "end": "2027-07", "confirm": true,
-      "details": ["Expected finish Summer 2027; walks at the May 2027 ceremony", "Courses include Data Management (BUS 5733), Marketing Management (BUS 5053, PharmaSim brand-manager simulation), Data Visualization (CSC 5093)"]
+      "details": ["Maintaining a 4.0 GPA", "Expected finish Summer 2027; walks at the May 2027 ceremony", "Courses include Data Management (BUS 5733), Marketing Management (BUS 5053, PharmaSim brand-manager simulation), Data Visualization (CSC 5093)"]
     },
     {
       "id": "command-center", "type": "project", "area": "Projects",
@@ -197,6 +197,7 @@
   },
 
   "highlights": [
+    { "value": "4.0", "label": "MBA GPA so far" },
     { "value": "3.77", "label": "Undergrad GPA" },
     { "value": "10", "label": "Financing deals closed" },
     { "value": "1,192", "label": "Automated tests in my portfolio app" }
