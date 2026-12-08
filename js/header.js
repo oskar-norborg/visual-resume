@@ -47,6 +47,9 @@ export function renderHeader(data) {
 
   renderNow(data);
 
+  const fl = document.getElementById('footer-links');
+  if (fl) fl.append(...links.slice(1).map(([label, href]) => el('a', { href, target: '_blank', rel: 'noopener' }, label)));
+
   document.getElementById('contact').append(
     'Contact: ',
     el('a', { href: `mailto:${p.email_public}` }, p.email_public)
