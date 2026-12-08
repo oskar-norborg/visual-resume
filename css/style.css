@@ -612,3 +612,15 @@ h3 { font-size: 15px; font-weight: 600; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
 .footer-note { grid-column: 1 / -1; margin: 10px 0 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 13px; }
 @media (max-width: 640px) { .footer-inner { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .net-group, .net-arc { display: none; }
+  .net-label { font-size: 10px; }
+  .net.has-focus .net-node.on .net-label { opacity: 1; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools li { padding: 10px 12px; }
+}
+@media (max-width: 640px) {
+  .net .net-label { opacity: 0; }
+  .net.has-focus .net-node.on .net-label { opacity: 1; }
+  .net-svg { overflow: hidden; }
+}

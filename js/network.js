@@ -124,6 +124,15 @@ export function renderNetwork(data) {
     s.g = g;
   }
 
+  // On narrow screens the labels are hidden, so crop the drawing to the rings and let it fill the width.
+  const narrow = matchMedia('(max-width: 640px)');
+  const fit = () => {
+    const m = R + 36;
+    svg.setAttribute('viewBox', narrow.matches ? `${C - m} ${C - m} ${2 * m} ${2 * m}` : `0 0 ${S} ${S}`);
+  };
+  fit();
+  narrow.addEventListener('change', fit);
+
   // ----- interaction -----
   let pinned = null;
   const nodes = [...skills, ...sources];
