@@ -638,3 +638,42 @@ h3 { font-size: 15px; font-weight: 600; }
 }
 .skip-link:focus { top: 10px; color: var(--gold-bright); }
 .noscript { margin: 0; padding: 12px 24px; background: #fff4e5; color: var(--ink); text-align: center; }
+
+/* Print: a clean, light document with every timeline row expanded */
+@media print {
+  @page { margin: 14mm 12mm; }
+  body { background: #fff; color: #111; font-size: 11pt; }
+  .topbar, .skip-link, .hero-down, .links, .map-controls, .net-side, .net-pick, .data-table, .glow, .tl-chevron,
+  #map .map-panel, .footer-links, .print-btn { display: none !important; }
+  .hero { background: #fff; color: #111; }
+  .hero::after { display: none; }
+  .hero-inner { padding: 0 0 12px; grid-template-columns: 1fr 260px; }
+  .hero h1, .hero .tagline, .hero .intro, .now-v, .now-v--soft { color: #111; }
+  .hero-badge, .now-sub, .now-k, .hero-stat-label { color: #444; border-color: #ccc; }
+  .hero-stat, .now-card { background: #fff; border-color: #ccc; }
+  .hero-stat-num, .now-title { color: var(--accent); }
+  .section { padding: 18px 0 0; break-inside: auto; }
+  .section-head { break-after: avoid; }
+  .impact-card, .chart-card, .project, .invest-card, .chapter, .tl-row, .tl-details, .net-card, .shelf-group, .feature-stat { break-inside: avoid; }
+  .tl-details[hidden] { display: block !important; }
+  .tl-axis { position: static; }
+  .map-layout { grid-template-columns: 1fr; }
+  .feature { background: #fff; color: #111; border: 1px solid #ccc; }
+  .feature::before { display: none; }
+  .feature-title, .feature-list { color: #111; }
+  .feature-num, .feature-k { color: var(--accent); }
+  .feature-label { color: #444; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .impact-card.reveal .dots span { opacity: 1 !important; transform: none !important; }
+  .site-footer { background: #fff; color: #333; margin-top: 20px; padding: 12px 0; }
+  .footer-name { color: #111; }
+  .site-footer a { color: #111; }
+  a[href^="http"]::after { content: ""; }
+}
+.print-btn { font: inherit; font-size: 14px; background: none; border: 1px solid rgba(255,255,255,.25); color: var(--gold-bright); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.print-btn:hover { border-color: var(--gold-bright); }
+@media print {
+  .tl-details { margin-left: 0; }
+  .section-head { break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+  .section-head + * { break-before: avoid; page-break-before: avoid; }
+}

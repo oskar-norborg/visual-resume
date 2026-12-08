@@ -48,7 +48,10 @@ export function renderHeader(data) {
   renderNow(data);
 
   const fl = document.getElementById('footer-links');
-  if (fl) fl.append(...links.slice(1).map(([label, href]) => el('a', { href, target: '_blank', rel: 'noopener' }, label)));
+  if (fl) {
+    fl.append(...links.slice(1).map(([label, href]) => el('a', { href, target: '_blank', rel: 'noopener' }, label)));
+    fl.append(el('button', { type: 'button', class: 'print-btn', onclick: () => window.print() }, 'Print or save as PDF'));
+  }
 
   document.getElementById('contact').append(
     'Contact: ',
