@@ -16,6 +16,7 @@ import { renderBreakdown } from './breakdown.js';
 import { renderProjects } from './projects.js';
 import { renderImpact } from './impact.js';
 import { renderNetwork } from './network.js';
+import { numberSections, renderStory, renderTools, renderInvesting, renderShelf } from './extras.js';
 
 function logConfirmItems(data) {
   const items = [...data.residences, ...data.timeline].filter((d) => d.confirm);
@@ -28,7 +29,7 @@ function logConfirmItems(data) {
 // Cards fade up as they scroll into view. Skipped when the visitor prefers less motion.
 function setupReveal() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const targets = document.querySelectorAll('.section-head, .impact-card, .tl, .map-layout, .chart-card, .project');
+  const targets = document.querySelectorAll('.section-head, .impact-card, .tl, .map-layout, .chart-card, .project, .net-layout, .chapter, .invest-card, .shelf-group');
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -63,7 +64,9 @@ async function init() {
     Chart.defaults.borderColor = '#e4e8ee';
   }
 
+  numberSections();
   renderHeader(data);
+  renderStory(data);
   renderImpact(data);
   renderTimeline(data, document.getElementById('tl'));
   renderMap(data);
@@ -71,6 +74,9 @@ async function init() {
   renderSkills(data);
   renderBreakdown(data);
   renderProjects(data);
+  renderTools(data);
+  renderInvesting(data);
+  renderShelf(data);
   logConfirmItems(data);
   setupReveal();
   setupActiveNav();

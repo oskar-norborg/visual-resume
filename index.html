@@ -15,12 +15,15 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#top" aria-label="Back to top">ON</a>
       <div class="topbar-links">
+        <a href="#story">Story</a>
         <a href="#impact">Impact</a>
         <a href="#timeline">Timeline</a>
         <a href="#map">Map</a>
         <a href="#skills">Skills</a>
         <a href="#time">Time</a>
         <a href="#projects">Projects</a>
+        <a href="#investing">Investing</a>
+        <a href="#shelf">Shelf</a>
       </div>
     </div>
   </nav>
@@ -47,9 +50,18 @@
   </header>
 
   <main class="wrap">
+    <section id="story" class="section">
+      <div class="section-head">
+        <p class="section-num"></p>
+        <h2>The short version</h2>
+        <p class="lede">Six chapters, from Norway to West Palm Beach.</p>
+      </div>
+      <ol class="story" id="story-list"></ol>
+    </section>
+
     <section id="impact" class="section">
       <div class="section-head">
-        <p class="section-num">01</p>
+        <p class="section-num"></p>
         <h2>Impact in numbers</h2>
         <p class="lede">A few results from school, work and projects. Each dot is one unit of the number it sits under.</p>
       </div>
@@ -58,7 +70,7 @@
 
     <section id="timeline" class="section">
       <div class="section-head">
-        <p class="section-num">02</p>
+        <p class="section-num"></p>
         <h2>Timeline</h2>
         <p class="lede">School, sport and work since 2019, grouped by kind. Click any row to see the details.</p>
       </div>
@@ -67,7 +79,7 @@
 
     <section id="map" class="section">
       <div class="section-head">
-        <p class="section-num">03</p>
+        <p class="section-num"></p>
         <h2>Where I have lived and worked</h2>
         <p class="lede">Two clusters about 7,500 km apart: the Oslo area and South Florida. The numbered pins are the places I have lived, in order.</p>
       </div>
@@ -89,7 +101,7 @@
 
     <section id="skills" class="section">
       <div class="section-head">
-        <p class="section-num">04</p>
+        <p class="section-num"></p>
         <h2>Skills, and where I used them</h2>
         <p class="lede">Each skill on the outer ring is linked to the work, projects and courses that used it. A dot grows with its number of links, so nothing here is self-rated.</p>
       </div>
@@ -122,11 +134,14 @@
         <summary>Show the skill levels as a table</summary>
         <div id="skills-table"></div>
       </details>
+
+      <h3 class="sub-head">Toolkit</h3>
+      <ul class="tools" id="tools"></ul>
     </section>
 
     <section id="time" class="section">
       <div class="section-head">
-        <p class="section-num">05</p>
+        <p class="section-num"></p>
         <h2>Where the months went</h2>
         <p class="lede">Months involved in each area. The areas overlap, since I worked and built projects while studying, so the bars add up to more than the calendar.</p>
       </div>
@@ -147,11 +162,29 @@
 
     <section id="projects" class="section">
       <div class="section-head">
-        <p class="section-num">06</p>
+        <p class="section-num"></p>
         <h2>Projects</h2>
         <p class="lede">Things I have built or led.</p>
       </div>
       <div class="projects" id="projects-grid"></div>
+    </section>
+
+    <section id="investing" class="section">
+      <div class="section-head">
+        <p class="section-num"></p>
+        <h2>How I invest</h2>
+        <p class="lede">My own money, run with written rules. No holdings or amounts here, just the method.</p>
+      </div>
+      <div class="invest" id="invest"></div>
+    </section>
+
+    <section id="shelf" class="section">
+      <div class="section-head">
+        <p class="section-num"></p>
+        <h2>Off the clock</h2>
+        <p class="lede">Books on my shelf, grouped by what they are about, and the languages I speak. Hover or tap a spine for the author.</p>
+      </div>
+      <div class="shelf" id="bookshelf"></div>
       <div class="langs">
         <h3>Languages</h3>
         <ul id="langs"></ul>
