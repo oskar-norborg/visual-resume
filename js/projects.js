@@ -5,7 +5,7 @@ export function renderProjects(data) {
   const grid = document.getElementById('projects-grid');
   const stats = data.project_stats_command_center;
 
-  // Newest first; the self-directed portfolio has no links or dates, so it stays in the timeline only.
+  // Newest first.
   const projects = data.timeline
     .filter((t) => t.type === 'project' && t.start)
     .sort((a, b) => ym(b.start) - ym(a.start));

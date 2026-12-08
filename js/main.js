@@ -3,10 +3,9 @@
 //
 // TODO confirm: these items have inferred dates (marked "confirm": true in the JSON).
 // Check them before the site is shared widely:
-//   residences: baerum (2019-08 to 2022-06), wpb_keiser (start 2022-08), miami (2025-06 to 2026-09)
+//   residences: oslo (2019-08 to 2022-06), wpb_keiser (start 2022-08)
 //   timeline:   nadderud, coach (Jan 2019 to Dec 2020), keiser (start Aug 2022),
-//               autoshow (month in 2024), bridge (start Jun 2025), pba (start Aug 2026),
-//               portfolio (start year unknown, so it has no bar yet)
+//               bridge (start Jun 2025), pba (start Aug 2026)
 // The browser console also lists them on load (see logConfirmItems below).
 
 import { renderHeader } from './header.js';

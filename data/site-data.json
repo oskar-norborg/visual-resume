@@ -28,16 +28,18 @@
     { "id": "asker",    "name": "Asker, Norway",            "lat": 59.833, "lng": 10.435,  "country": "NO" },
     { "id": "oslo",     "name": "Oslo, Norway",             "lat": 59.913, "lng": 10.752,  "country": "NO" },
     { "id": "wpb_keiser","name": "West Palm Beach, FL (Keiser University)", "lat": 26.736, "lng": -80.117, "country": "US" },
+    { "id": "fort_lauderdale", "name": "Fort Lauderdale, FL", "lat": 26.122, "lng": -80.137, "country": "US" },
     { "id": "miami",    "name": "Miami, FL",                "lat": 25.762, "lng": -80.192, "country": "US" },
     { "id": "palm_beach","name": "Palm Beach, FL",          "lat": 26.706, "lng": -80.036, "country": "US" },
     { "id": "wpb_pba",  "name": "West Palm Beach, FL (Palm Beach Atlantic University)", "lat": 26.708, "lng": -80.051, "country": "US" }
   ],
 
   "residences": [
-    { "place": "baerum", "label": "Grew up / high school years in the Oslo area (Bærum)", "start": "2019-08", "end": "2022-06", "confirm": true, "note": "Only school and club are known to be in Bærum; confirm hometown and years." },
+    { "place": "oslo", "label": "Oslo: home through high school", "start": "2019-08", "end": "2022-06", "confirm": true, "note": "Shown as Oslo by request (Dec 2026). Start month is where the record begins; confirm end month." },
     { "place": "wpb_keiser", "label": "West Palm Beach: undergrad at Keiser", "start": "2022-08", "end": "2025-05", "confirm": true, "note": "Start month inferred from 'degree in under three years, May 2025'." },
-    { "place": "miami", "label": "Miami: working in commercial finance", "start": "2025-06", "end": "2026-09", "confirm": true, "note": "Moved from Miami to West Palm Beach in September 2026." },
-    { "place": "wpb_pba", "label": "West Palm Beach: MBA and current home", "start": "2026-09", "end": null }
+    { "place": "fort_lauderdale", "label": "Fort Lauderdale: working in commercial finance", "start": "2025-06", "end": "2025-12", "note": "Moved to Miami in January 2026 (confirmed Dec 2026)." },
+    { "place": "miami", "label": "Miami: working in commercial finance", "start": "2026-01", "end": "2026-06", "note": "Moved to West Palm Beach in July 2026 (confirmed Dec 2026)." },
+    { "place": "wpb_pba", "label": "West Palm Beach: MBA and current home", "start": "2026-07", "end": null }
   ],
 
   "timeline": [
@@ -85,7 +87,7 @@
       "id": "autoshow", "type": "project", "area": "Projects",
       "title": "Keiser University Auto Show: sponsorship lead",
       "org": "Keiser University", "place": "wpb_keiser",
-      "start": "2024-01", "end": "2024-12", "confirm": true,
+      "start": "2025-02", "end": "2025-02", "one_day": true,
       "details": ["Led sponsorship outreach and wrote formal proposals, helping bring in 30+ automotive brands", "Designed promotional flyers and presented vehicles on show day"]
     },
     {
@@ -118,7 +120,7 @@
       "id": "nordlys", "type": "project", "area": "Projects",
       "title": "NORDLYS: wealth-planning web app",
       "org": "Personal project", "place": "wpb_pba",
-      "start": "2026-08", "end": "2026-09",
+      "start": "2026-08", "end": "2026-12",
       "details": ["Private-wealth planning and portfolio app: client profile, goals, risk questionnaire, model portfolios, Monte Carlo goal simulation, fee-impact comparison", "Built with AI (Grok Build Mode)"],
       "links": ["https://clover-prairie-brave-heart.grok.me", "https://github.com/oskar-norborg/NORDLYS"]
     },
@@ -172,9 +174,9 @@
       "id": "portfolio", "type": "project", "area": "Investing",
       "title": "Self-directed multi-asset portfolio",
       "org": "Nordnet (Nordic and U.S. markets)", "place": null,
-      "start": null, "end": null, "confirm": true,
+      "start": "2026-08", "end": null,
       "details": ["Individual stocks and index funds across defense, seafood, technology, aerospace and biotech plus diversified funds", "DCF and comparables research; written thesis with buy, hold and sell levels for every holding and watchlist name"],
-      "note": "Start year unknown — ask Oskar. Do not show holdings or amounts."
+      "note": "Do not show holdings or amounts."
     }
   ],
 

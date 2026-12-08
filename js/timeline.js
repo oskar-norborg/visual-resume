@@ -57,13 +57,16 @@ export function renderTimeline(data, root) {
       const s = ym(item.start);
       const e = endIdx(item);
       const doneEnd = Math.min(e, now);
-      if (s <= now) {
+      if (s === e) {
+        // One-month or one-day events are drawn as a dot, not a sliver of a bar.
+        track.append(el('span', { class: 'tl-dot', style: `left:${pct(s + 0.5)}%` }));
+      } else if (s <= now) {
         track.append(el('span', {
           class: `tl-bar${item.end ? '' : ' tl-bar--ongoing'}`,
           style: `left:${pct(s)}%;width:${pct(doneEnd + 1) - pct(s)}%`,
         }));
       }
-      if (e > now) {
+      if (e > now && s !== e) {
         // Planned months (for example the MBA, which ends in 2027)
         const ps = Math.max(s, now + 1);
         track.append(el('span', { class: 'tl-bar tl-bar--planned', style: `left:${pct(ps)}%;width:${pct(e + 1) - pct(ps)}%` }));
@@ -72,7 +75,7 @@ export function renderTimeline(data, root) {
       track.append(el('span', { class: 'tl-undated', style: `right:${100 - pct(now + 1)}%` }, 'Ongoing'));
     }
 
-    const dur = item.start ? fmtDuration(monthCount(item)) : null;
+    const dur = item.one_day ? 'One day' : item.start ? fmtDuration(monthCount(item)) : null;
     const label = el('div', { class: 'tl-label' },
       el('span', { class: 'tl-title' }, item.title),
       el('span', { class: 'tl-meta' }, [item.org, fmtRange(item)].join(' · ')));
