@@ -2,7 +2,7 @@
 // and a line through the residences in date order.
 import { el, ym, fmtRange, fmtDuration, monthCount, TYPE_COLORS } from './util.js';
 
-const PATH_COLOR = '#128a6f';
+const PATH_COLOR = '#a8822c';
 
 export function renderMap(data) {
   const box = document.getElementById('leaflet');

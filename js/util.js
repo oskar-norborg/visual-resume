@@ -5,11 +5,11 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 // Category colors. Checked for color-blind separation and 3:1 contrast on white.
 export const TYPE_COLORS = {
   education: '#2f6db3',
-  work: '#c4701c',
+  work: '#b8561f',
   project: '#128a6f',
 };
 export const TYPE_LABELS = { education: 'Education', work: 'Work', project: 'Projects' };
-export const SERIES_COLORS = ['#2f6db3', '#c4701c', '#128a6f'];
+export const SERIES_COLORS = ['#2f6db3', '#b8561f', '#128a6f'];
 
 /** "2022-08" -> month index (months since year 0). */
 export const ym = (s) => {

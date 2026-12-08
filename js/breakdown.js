@@ -2,7 +2,7 @@
 // Overlapping items in the same area count once per month.
 import { el, unionMonths, fmtDuration } from './util.js';
 
-const BAR_COLOR = '#33475e';
+const BAR_COLOR = '#2a3442';
 
 export function renderBreakdown(data) {
   // Areas with no dated items (for example Investing until its start year is known) are left out.
