@@ -86,9 +86,32 @@
     <section id="skills" class="section">
       <div class="section-head">
         <p class="section-num">04</p>
-        <h2>Skills over time</h2>
-        <p class="lede">How each skill grew from 2019 to 2026, in four groups. Hover a point to see where the skill was used. Click a name in a legend to hide or show that line.</p>
+        <h2>Skills, and where I used them</h2>
+        <p class="lede">Each skill on the outer ring is linked to the work, projects and courses that used it. A dot grows with its number of links, so nothing here is self-rated.</p>
       </div>
+      <div class="net-layout">
+        <div class="net-card">
+          <div class="net-legend">
+            <span><i class="k k-skill"></i>Skill</span>
+            <span><i class="k k-work"></i>Work</span>
+            <span><i class="k k-project"></i>Project</span>
+            <span><i class="k k-course"></i>Course or certificate</span>
+          </div>
+          <div id="net" class="net"></div>
+        </div>
+        <aside class="net-side">
+          <label class="net-pick-label" for="net-pick">Trace a skill</label>
+          <select id="net-pick" class="net-pick"></select>
+          <div id="net-panel" class="net-panel" aria-live="polite"></div>
+        </aside>
+      </div>
+      <details class="data-table">
+        <summary>Show the links as a table</summary>
+        <div id="net-table"></div>
+      </details>
+
+      <h3 class="sub-head">How each skill grew</h3>
+      <p class="lede sub-lede">Broader skill areas from 2019 to 2026, in four groups. Hover a point to see where it was used. Click a name in a legend to hide or show that line.</p>
       <div class="skills-grid" id="skills-grid"></div>
       <p class="note">Self-assessed levels. <span id="scale-key"></span></p>
       <details class="data-table">

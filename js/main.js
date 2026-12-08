@@ -15,6 +15,7 @@ import { renderSkills } from './skills.js';
 import { renderBreakdown } from './breakdown.js';
 import { renderProjects } from './projects.js';
 import { renderImpact } from './impact.js';
+import { renderNetwork } from './network.js';
 
 function logConfirmItems(data) {
   const items = [...data.residences, ...data.timeline].filter((d) => d.confirm);
@@ -66,6 +67,7 @@ async function init() {
   renderImpact(data);
   renderTimeline(data, document.getElementById('tl'));
   renderMap(data);
+  renderNetwork(data);
   renderSkills(data);
   renderBreakdown(data);
   renderProjects(data);

@@ -865,5 +865,299 @@
       "shelf": "Fiction"
     }
   ],
-  "_books_note": "Shelf groupings are for the visual only. Currently reading is still open."
+  "_books_note": "Shelf groupings are for the visual only. Currently reading is still open.",
+  "skill_network": {
+    "_about": "Specific skills (outer ring) linked to the work, projects and courses that used them (inner ring). Only links stated in Oskar's records. A skill's dot size is its number of links; nothing is self-rated.",
+    "groups": [
+      {
+        "name": "Finance",
+        "skills": [
+          "Credit & cash-flow analysis",
+          "Underwriting review",
+          "Private placement due diligence",
+          "Tax-lot analysis",
+          "Equity screening (PEG)",
+          "DCF valuation",
+          "Comparables analysis",
+          "Investment theses",
+          "Portfolio construction",
+          "Monte Carlo simulation",
+          "Fee-impact analysis",
+          "Financial analysis",
+          "Accounting"
+        ]
+      },
+      {
+        "name": "Client",
+        "skills": [
+          "Sales & deal origination",
+          "Client communication",
+          "Client relationships",
+          "Coaching",
+          "Training new reps",
+          "Sponsorship proposals",
+          "Research memos",
+          "Project & event coordination",
+          "Event logistics & guest service",
+          "Marketing strategy",
+          "Graphic design"
+        ]
+      },
+      {
+        "name": "Data",
+        "skills": [
+          "Excel modeling",
+          "Statistics",
+          "Business intelligence",
+          "Data management",
+          "Information systems",
+          "Data visualization",
+          "Tableau",
+          "GIS mapping",
+          "Field data collection"
+        ]
+      },
+      {
+        "name": "Building",
+        "skills": [
+          "Building software with AI",
+          "Automated testing",
+          "GitHub Actions",
+          "Web deployment",
+          "Market data automation",
+          "Public data automation",
+          "Game design"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "coach",
+        "label": "Tennis Coach",
+        "type": "work",
+        "skills": [
+          "Coaching",
+          "Client relationships"
+        ]
+      },
+      {
+        "id": "mapping",
+        "label": "Mapping Assistant (2 summers)",
+        "type": "work",
+        "skills": [
+          "GIS mapping",
+          "Field data collection"
+        ]
+      },
+      {
+        "id": "allinn",
+        "label": "ALL-INN Festival crew (2 seasons)",
+        "type": "work",
+        "skills": [
+          "Event logistics & guest service",
+          "Project & event coordination"
+        ]
+      },
+      {
+        "id": "bridge",
+        "label": "Bridge Capital, Sales Broker",
+        "type": "work",
+        "skills": [
+          "Sales & deal origination",
+          "Credit & cash-flow analysis",
+          "Underwriting review",
+          "Excel modeling",
+          "Client communication",
+          "Client relationships",
+          "Project & event coordination",
+          "Training new reps"
+        ]
+      },
+      {
+        "id": "research-analyst",
+        "label": "Investment Research Analyst",
+        "type": "work",
+        "skills": [
+          "Private placement due diligence",
+          "Tax-lot analysis",
+          "Equity screening (PEG)",
+          "Portfolio construction",
+          "Research memos",
+          "Excel modeling"
+        ]
+      },
+      {
+        "id": "autoshow",
+        "label": "Keiser Auto Show",
+        "type": "project",
+        "skills": [
+          "Sponsorship proposals",
+          "Project & event coordination",
+          "Graphic design"
+        ]
+      },
+      {
+        "id": "nordlys",
+        "label": "NORDLYS",
+        "type": "project",
+        "skills": [
+          "Portfolio construction",
+          "Monte Carlo simulation",
+          "Fee-impact analysis",
+          "Building software with AI"
+        ]
+      },
+      {
+        "id": "command-center",
+        "label": "Investment Command Center",
+        "type": "project",
+        "skills": [
+          "Building software with AI",
+          "Automated testing",
+          "GitHub Actions",
+          "Web deployment",
+          "Market data automation"
+        ]
+      },
+      {
+        "id": "clientreview",
+        "label": "ClientReview",
+        "type": "project",
+        "skills": [
+          "Building software with AI"
+        ]
+      },
+      {
+        "id": "alibi",
+        "label": "ALIBI",
+        "type": "project",
+        "skills": [
+          "Building software with AI",
+          "Game design"
+        ]
+      },
+      {
+        "id": "edgar",
+        "label": "SEC EDGAR data tool",
+        "type": "project",
+        "skills": [
+          "Building software with AI",
+          "Public data automation"
+        ]
+      },
+      {
+        "id": "portfolio",
+        "label": "Core-satellite portfolio",
+        "type": "project",
+        "skills": [
+          "DCF valuation",
+          "Comparables analysis",
+          "Investment theses",
+          "Portfolio construction"
+        ]
+      },
+      {
+        "id": "visual-resume",
+        "label": "This website",
+        "type": "project",
+        "skills": [
+          "Data visualization",
+          "GitHub Actions",
+          "Web deployment"
+        ]
+      },
+      {
+        "id": "c-bank",
+        "label": "Commercial Bank Management",
+        "type": "course",
+        "skills": [
+          "Credit & cash-flow analysis"
+        ]
+      },
+      {
+        "id": "c-fin",
+        "label": "Keiser finance core (5 courses)",
+        "type": "course",
+        "skills": [
+          "Financial analysis"
+        ],
+        "note": "Investments, Financial Decision Making & Planning, International Finance, Financial Policy & Strategy, Case Studies in Finance"
+      },
+      {
+        "id": "c-acct",
+        "label": "Managerial Accounting",
+        "type": "course",
+        "skills": [
+          "Accounting"
+        ]
+      },
+      {
+        "id": "c-pm",
+        "label": "Project Management",
+        "type": "course",
+        "skills": [
+          "Project & event coordination"
+        ]
+      },
+      {
+        "id": "c-bi",
+        "label": "Business Intelligence",
+        "type": "course",
+        "skills": [
+          "Business intelligence",
+          "Data visualization"
+        ]
+      },
+      {
+        "id": "c-stats",
+        "label": "Statistics I and II",
+        "type": "course",
+        "skills": [
+          "Statistics"
+        ]
+      },
+      {
+        "id": "c-mis",
+        "label": "Management Information Systems",
+        "type": "course",
+        "skills": [
+          "Information systems"
+        ]
+      },
+      {
+        "id": "c-5733",
+        "label": "BUS 5733 Data Management",
+        "type": "course",
+        "skills": [
+          "Data management",
+          "Excel modeling"
+        ]
+      },
+      {
+        "id": "c-5053",
+        "label": "BUS 5053 Marketing Management",
+        "type": "course",
+        "skills": [
+          "Marketing strategy"
+        ]
+      },
+      {
+        "id": "c-5093",
+        "label": "CSC 5093 Data Visualization",
+        "type": "course",
+        "skills": [
+          "Data visualization",
+          "Tableau"
+        ]
+      },
+      {
+        "id": "mos",
+        "label": "Microsoft Office Specialist (2019)",
+        "type": "course",
+        "skills": [
+          "Excel modeling"
+        ]
+      }
+    ]
+  }
 }
