@@ -53,7 +53,7 @@ export function renderMap(data) {
           zIndexOffset: 500,
         })
       : L.circleMarker([p.lat, p.lng], { radius: 6, color: '#fff', weight: 2, fillColor: '#33475e', fillOpacity: 1 });
-    marker.bindPopup(popup, { maxWidth: 300 }).addTo(map);
+    marker.bindPopup(popup, { maxWidth: 300 }); // added to the map by syncZoom below
     if (!nums) marker.bindTooltip(p.name, { direction: 'top', offset: [0, -6] });
     markers[p.id] = marker;
   }
@@ -71,7 +71,37 @@ export function renderMap(data) {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
   };
   buttons.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+  // Zoomed out, each country's pins sit on top of each other. Below zoom 6, show one
+  // summary pin per country instead (for example "2–5"), which zooms in when clicked.
+  const groups = ['NO', 'US'].map((c) => {
+    const ps = data.places.filter((p) => p.country === c);
+    const nums = ps.flatMap((p) => resOrder.get(p.id) || []).sort((x, y) => x - y);
+    const lat = ps.reduce((s, p) => s + p.lat, 0) / ps.length;
+    const lng = ps.reduce((s, p) => s + p.lng, 0) / ps.length;
+    const label = nums.length > 1 ? `${nums[0]}–${nums[nums.length - 1]}` : String(nums[0] || '');
+    const name = c === 'NO' ? 'Oslo area' : 'South Florida';
+    const m = L.marker([lat, lng], {
+      icon: L.divIcon({ className: 'res-pin res-pin--group', html: `<span>${label}</span>`, iconSize: [label.length > 1 ? 44 : 28, 28] }),
+      title: `${name}: ${ps.length} places. Click to zoom in.`,
+      zIndexOffset: 800,
+    });
+    m.bindTooltip(`${name} · ${ps.length} places`, { direction: 'top', offset: [0, -14] });
+    m.on('click', () => setView(c));
+    return { ps, m };
+  });
+  const syncZoom = () => {
+    const far = map.getZoom() < 6;
+    for (const g of groups) {
+      if (far) { if (!map.hasLayer(g.m)) g.m.addTo(map); } else if (map.hasLayer(g.m)) map.removeLayer(g.m);
+      for (const p of g.ps) {
+        const mk = markers[p.id];
+        if (far) { if (map.hasLayer(mk)) map.removeLayer(mk); } else if (!map.hasLayer(mk)) mk.addTo(map);
+      }
+    }
+  };
+  map.on('zoomend', syncZoom);
   views.all();
+  syncZoom();
 
   // Side list of residences; clicking one flies there.
   const list = document.getElementById('res-list');
@@ -82,7 +112,7 @@ export function renderMap(data) {
         type: 'button',
         onclick: () => {
           setView(p.country);
-          setTimeout(() => markers[p.id].openPopup(), 350);
+          setTimeout(() => markers[p.id].openPopup(), 450);
         },
       },
         el('span', { class: 'res-num' }, i + 1),

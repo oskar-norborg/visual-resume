@@ -677,3 +677,4 @@ h3 { font-size: 15px; font-weight: 600; }
   .section-head { break-inside: avoid; break-after: avoid; page-break-after: avoid; }
   .section-head + * { break-before: avoid; page-break-before: avoid; }
 }
+.res-pin--group span { background: var(--gold-bright); color: var(--night); font-size: 12.5px; box-shadow: 0 0 0 4px rgba(201, 161, 74, .25), 0 1px 4px rgba(0, 0, 0, .3); }
