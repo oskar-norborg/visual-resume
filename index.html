@@ -10,9 +10,24 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <p class="eyebrow" id="based"></p>
+  <nav class="topbar" aria-label="Sections">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Back to top">ON</a>
+      <div class="topbar-links">
+        <a href="#impact">Impact</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#map">Map</a>
+        <a href="#skills">Skills</a>
+        <a href="#time">Time</a>
+        <a href="#projects">Projects</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="hero-badge" id="based"></p>
       <h1 id="name"></h1>
       <p class="tagline" id="tagline"></p>
       <p class="intro">
@@ -21,23 +36,25 @@
         Today I am in the online MBA in Business Analytics at Palm Beach Atlantic University and do part-time investment research for a private client.
         I also build working software by directing AI tools.
       </p>
-      <nav class="links" id="links" aria-label="Profiles and projects"></nav>
+      <div class="hero-stats" id="hero-stats"></div>
+      <nav class="links" id="links" aria-label="Contact and profiles"></nav>
     </div>
-    <nav class="section-nav" aria-label="Sections">
-      <div class="wrap">
-        <a href="#timeline">Timeline</a>
-        <a href="#map">Map</a>
-        <a href="#skills">Skills</a>
-        <a href="#time">Time</a>
-        <a href="#projects">Projects</a>
-      </div>
-    </nav>
+    <a class="hero-down" href="#impact" aria-label="Scroll to content"></a>
   </header>
 
   <main class="wrap">
-    <section id="timeline" class="section">
+    <section id="impact" class="section">
       <div class="section-head">
         <p class="section-num">01</p>
+        <h2>Impact in numbers</h2>
+        <p class="lede">A few results from school, work and projects. Each dot is one unit of the number it sits under.</p>
+      </div>
+      <div class="impact-grid" id="impact-grid"></div>
+    </section>
+
+    <section id="timeline" class="section">
+      <div class="section-head">
+        <p class="section-num">02</p>
         <h2>Timeline</h2>
         <p class="lede">School, sport and work since 2019, grouped by kind. Click any row to see the details.</p>
       </div>
@@ -46,7 +63,7 @@
 
     <section id="map" class="section">
       <div class="section-head">
-        <p class="section-num">02</p>
+        <p class="section-num">03</p>
         <h2>Where I have lived and worked</h2>
         <p class="lede">Two clusters about 7,500 km apart: the Oslo area and South Florida. The numbered pins are the places I have lived, in order.</p>
       </div>
@@ -68,7 +85,7 @@
 
     <section id="skills" class="section">
       <div class="section-head">
-        <p class="section-num">03</p>
+        <p class="section-num">04</p>
         <h2>Skills over time</h2>
         <p class="lede">How each skill grew from 2019 to 2026, in four groups. Hover a point to see where the skill was used. Click a name in a legend to hide or show that line.</p>
       </div>
@@ -82,7 +99,7 @@
 
     <section id="time" class="section">
       <div class="section-head">
-        <p class="section-num">04</p>
+        <p class="section-num">05</p>
         <h2>Where the months went</h2>
         <p class="lede">Months involved in each area. The areas overlap, since I worked and built projects while studying, so the bars add up to more than the calendar.</p>
       </div>
@@ -103,9 +120,9 @@
 
     <section id="projects" class="section">
       <div class="section-head">
-        <p class="section-num">05</p>
+        <p class="section-num">06</p>
         <h2>Projects</h2>
-        <p class="lede">Things I have built or led. The software was built by directing AI tools.</p>
+        <p class="lede">Things I have built or led.</p>
       </div>
       <div class="projects" id="projects-grid"></div>
       <div class="langs">

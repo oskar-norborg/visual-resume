@@ -121,7 +121,7 @@
       "title": "NORDLYS: wealth-planning web app",
       "org": "Personal project", "place": "wpb_pba",
       "start": "2026-08", "end": "2026-12",
-      "details": ["Private-wealth planning and portfolio app: client profile, goals, risk questionnaire, model portfolios, Monte Carlo goal simulation, fee-impact comparison", "Built with AI (Grok Build Mode)"],
+      "details": ["Private-wealth planning and portfolio app: client profile, goals, risk questionnaire, model portfolios, Monte Carlo goal simulation, fee-impact comparison"],
       "links": ["https://clover-prairie-brave-heart.grok.me", "https://github.com/oskar-norborg/NORDLYS"]
     },
     {
@@ -134,7 +134,7 @@
     {
       "id": "command-center", "type": "project", "area": "Projects",
       "title": "Investment Command Center",
-      "org": "Personal project, built with Claude Code", "place": "wpb_pba",
+      "org": "Personal project", "place": "wpb_pba",
       "start": "2026-09", "end": null,
       "details": [
         "Portfolio tracker that pulls daily closing prices and news for stocks on U.S. and Oslo exchanges and flags when one hits a preset buy or sell level",
@@ -166,7 +166,7 @@
     {
       "id": "alibi", "type": "project", "area": "Projects",
       "title": "ALIBI: daily deduction puzzle game",
-      "org": "Personal project, built with Claude Code", "place": "wpb_pba",
+      "org": "Personal project", "place": "wpb_pba",
       "start": "2026-12", "end": null,
       "details": ["One crime, a set of suspects, one lying witness, a new puzzle each day"]
     },
@@ -195,6 +195,21 @@
       { "skill": "Project & event coordination",     "group": "Client",   "levels": [0,1,1,1,1,3,3,3], "evidence": "Festival crew 2024–25; Auto Show 2024; multi-party deal coordination" }
     ]
   },
+
+  "highlights": [
+    { "value": "3.77", "label": "Undergrad GPA" },
+    { "value": "10", "label": "Financing deals closed" },
+    { "value": "1,192", "label": "Automated tests in my portfolio app" }
+  ],
+  "_highlights_note": "Hero numbers. Countries lived in and languages are added from residences and languages.",
+
+  "impact": [
+    { "id": "deals", "type": "work", "kicker": "Finance · Bridge Capital", "value": "$1M", "label": "in small-business financing originated", "note": "Across 10 closed deals, one dot each.", "dots": { "count": 10, "size": "lg" } },
+    { "id": "applicants", "type": "work", "kicker": "Finance · Underwriting reviews", "value": "1,000+", "label": "applicants' bank statements and cash flow reviewed", "note": "One dot for every 10 applicants.", "dots": { "count": 100, "size": "sm" } },
+    { "id": "closes", "type": "project", "kicker": "Building · Investment Command Center", "value": "46 of 46", "label": "weekday market-close reports published", "note": "One dot per trading day, 25 Sep to 27 Nov 2026.", "dots": { "count": 46, "size": "md" } },
+    { "id": "gpa", "type": "education", "kicker": "Education · Keiser University", "value": "3.77", "label": "GPA, Magna Cum Laude, in under three years", "note": "While playing college tennis. NAIA National Champion, Men's Tennis.", "meter": { "value": 3.77, "max": 4 } },
+    { "id": "brands", "type": "project", "kicker": "Event · Keiser University Auto Show", "value": "30+", "label": "automotive brands brought in with sponsorship proposals", "note": "One dot per brand.", "dots": { "count": 30, "size": "md" } }
+  ],
 
   "languages": [
     { "name": "Norwegian", "level": "Native" },

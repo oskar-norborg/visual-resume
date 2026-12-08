@@ -14,6 +14,7 @@ import { renderMap } from './map.js';
 import { renderSkills } from './skills.js';
 import { renderBreakdown } from './breakdown.js';
 import { renderProjects } from './projects.js';
+import { renderImpact } from './impact.js';
 
 function logConfirmItems(data) {
   const items = [...data.residences, ...data.timeline].filter((d) => d.confirm);
@@ -21,6 +22,31 @@ function logConfirmItems(data) {
     `TODO confirm: ${items.length} items have inferred dates:`,
     items.map((d) => d.id || d.place).join(', ')
   );
+}
+
+// Cards fade up as they scroll into view. Skipped when the visitor prefers less motion.
+function setupReveal() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll('.section-head, .impact-card, .tl, .map-layout, .chart-card, .project');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  targets.forEach((t) => { t.classList.add('reveal'); io.observe(t); });
+}
+
+// Highlights the top-bar link of the section on screen.
+function setupActiveNav() {
+  const links = [...document.querySelectorAll('.topbar-links a')];
+  const byId = Object.fromEntries(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      links.forEach((a) => a.classList.toggle('active', a === byId[e.target.id]));
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(byId).forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
 
 async function init() {
@@ -37,12 +63,15 @@ async function init() {
   }
 
   renderHeader(data);
+  renderImpact(data);
   renderTimeline(data, document.getElementById('tl'));
   renderMap(data);
   renderSkills(data);
   renderBreakdown(data);
   renderProjects(data);
   logConfirmItems(data);
+  setupReveal();
+  setupActiveNav();
 }
 
 init().catch((err) => {
