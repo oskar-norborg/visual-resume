@@ -70,7 +70,7 @@ h2 { font-weight: 600; }
   transition: background .15s, color .15s;
 }
 .topbar-links a:hover { color: var(--ink); background: var(--line-soft); }
-.topbar-links a.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.topbar-links a.active { color: #6b5216; background: var(--accent-soft); font-weight: 600; }
 
 /* Hero: night-ink background, a low gold glow and a faint instrument grid */
 .hero { position: relative; overflow: hidden; background: var(--night); color: #d9dde3; }

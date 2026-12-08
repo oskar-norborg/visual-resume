@@ -84,10 +84,10 @@ export function renderInvesting(data) {
 }
 
 const SHELF_COLORS = {
-  Investing: '#a8822c',
+  Investing: '#8a6a1f',
   Mind: '#2f6db3',
   People: '#b8561f',
-  Work: '#128a6f',
+  Work: '#0f7a62',
   Philosophy: '#2a3442',
   Fiction: '#6e4a86',
 };
