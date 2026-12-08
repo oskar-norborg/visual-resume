@@ -69,7 +69,14 @@ async function init() {
   renderStory(data);
   renderImpact(data);
   renderTimeline(data, document.getElementById('tl'));
-  renderMap(data);
+  // The map loads its images only when it is about to scroll into view.
+  const mapBox = document.getElementById('map');
+  if ('IntersectionObserver' in window && mapBox) {
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); renderMap(data); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(mapBox);
+  } else renderMap(data);
   renderNetwork(data);
   renderSkills(data);
   renderBreakdown(data);
