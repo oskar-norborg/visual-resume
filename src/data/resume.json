@@ -1,0 +1,9 @@
+{
+  "_note": "Placeholder data. Replace with real entries; every chart reads from this file.",
+  "name": "Oskar Norborg",
+  "headline": "Visual Resume",
+  "experience": [
+    { "title": "Example role A", "org": "Organisation", "category": "work", "start": "2021-06", "end": "2023-08", "location": "City, Country", "lat": 59.91, "lon": 10.75, "skills": ["Python", "SQL"] },
+    { "title": "Example degree", "org": "University", "category": "education", "start": "2023-08", "end": null, "location": "City, Country", "lat": 40.0, "lon": -83.0, "skills": ["D3", "Statistics"] }
+  ]
+}
