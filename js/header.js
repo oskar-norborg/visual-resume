@@ -1,4 +1,4 @@
-import { el } from './util.js';
+import { el, ym, todayIdx, fmtYM } from './util.js';
 
 // Simple line icons (24px grid), drawn inline so there is no icon font to load.
 const ICONS = {
@@ -45,8 +45,50 @@ export function renderHeader(data) {
       el('a', { class: `btn${primary ? ' btn--primary' : ''}`, href, target: href.startsWith('mailto') ? null : '_blank', rel: 'noopener' }, icon(ic), label))
   );
 
+  renderNow(data);
+
   document.getElementById('contact').append(
     'Contact: ',
     el('a', { href: `mailto:${p.email_public}` }, p.email_public)
   );
+}
+
+// "Now" panel: what is current today, worked out from the timeline.
+function renderNow(data) {
+  const box = document.getElementById('now');
+  if (!box) return;
+  const now = todayIdx();
+  const current = data.timeline.filter((t) => t.start && ym(t.start) <= now && (!t.end || ym(t.end) >= now));
+  const study = current.find((t) => t.type === 'education');
+  const work = current.filter((t) => t.type === 'work');
+  const build = current.filter((t) => t.type === 'project' && t.id !== 'portfolio' && t.id !== 'visual-resume');
+
+  const rows = [];
+  if (study) {
+    const s = ym(study.start), e = ym(study.end);
+    const pct = Math.max(0, Math.min(100, ((now - s + 1) / (e - s + 1)) * 100));
+    rows.push(el('div', { class: 'now-row' },
+      el('span', { class: 'now-k' }, 'Studying'),
+      el('span', { class: 'now-v' }, study.title.replace(' concentration', '')),
+      el('span', { class: 'now-sub' }, `${study.org.split(',')[0]} · ${study.details[0]}`),
+      el('div', { class: 'now-progress', role: 'img', 'aria-label': `${Math.round(pct)}% of the program done` },
+        el('span', { style: `width:${pct}%` })),
+      el('span', { class: 'now-sub' }, `${Math.round(pct)}% through · ends ${fmtYM(study.end)}`)));
+  }
+  if (work.length) {
+    rows.push(el('div', { class: 'now-row' },
+      el('span', { class: 'now-k' }, 'Working'),
+      ...work.map((w) => el('span', { class: 'now-v' }, w.title))));
+  }
+  if (build.length) {
+    rows.push(el('div', { class: 'now-row' },
+      el('span', { class: 'now-k' }, 'Building'),
+      el('span', { class: 'now-v' }, build.map((b) => b.title.split(':')[0]).join(' · '))));
+  }
+  if (data.looking_for) {
+    rows.push(el('div', { class: 'now-row' },
+      el('span', { class: 'now-k' }, 'Looking for'),
+      el('span', { class: 'now-v now-v--soft' }, data.looking_for)));
+  }
+  box.append(el('p', { class: 'now-title' }, el('span', { class: 'live-dot' }), 'Now'), ...rows);
 }
