@@ -1,0 +1,219 @@
+{
+  "_meta": {
+    "about": "Structured data for Oskar Norborg's personal site (timeline, map, skills over time, time breakdown). Facts come from Oskar's Experience List and resumes (Dec 2026).",
+    "date_format": "YYYY-MM. 'end': null means ongoing (use today's date when computing).",
+    "confirm_flag": "Any field marked confirm:true is an inferred date. Oskar should check it before the site goes public.",
+    "coords_note": "Map pins are approximate city-level or campus-level coordinates. Never show a home address."
+  },
+
+  "person": {
+    "name": "Oskar Juel Norborg",
+    "short_name": "Oskar Norborg",
+    "tagline": "Finance graduate and MBA (Business Analytics) candidate who builds working software with AI tools",
+    "based_in": "West Palm Beach, FL",
+    "from": "Norway",
+    "links": {
+      "linkedin": "https://linkedin.com/in/oskar-norborg",
+      "github": "https://github.com/oskar-norborg",
+      "command_center_demo": "https://oskar-norborg.github.io/command-center-demo",
+      "nordlys_live": "https://clover-prairie-brave-heart.grok.me",
+      "nordlys_repo": "https://github.com/oskar-norborg/NORDLYS"
+    },
+    "email_public": "oskar.j.norborg@gmail.com",
+    "_privacy": "Leave phone number and street address off the site."
+  },
+
+  "places": [
+    { "id": "baerum",   "name": "Bærum, Norway",            "lat": 59.894, "lng": 10.546,  "country": "NO" },
+    { "id": "asker",    "name": "Asker, Norway",            "lat": 59.833, "lng": 10.435,  "country": "NO" },
+    { "id": "oslo",     "name": "Oslo, Norway",             "lat": 59.913, "lng": 10.752,  "country": "NO" },
+    { "id": "wpb_keiser","name": "West Palm Beach, FL (Keiser University)", "lat": 26.736, "lng": -80.117, "country": "US" },
+    { "id": "miami",    "name": "Miami, FL",                "lat": 25.762, "lng": -80.192, "country": "US" },
+    { "id": "palm_beach","name": "Palm Beach, FL",          "lat": 26.706, "lng": -80.036, "country": "US" },
+    { "id": "wpb_pba",  "name": "West Palm Beach, FL (Palm Beach Atlantic University)", "lat": 26.708, "lng": -80.051, "country": "US" }
+  ],
+
+  "residences": [
+    { "place": "baerum", "label": "Grew up / high school years in the Oslo area (Bærum)", "start": "2019-08", "end": "2022-06", "confirm": true, "note": "Only school and club are known to be in Bærum; confirm hometown and years." },
+    { "place": "wpb_keiser", "label": "West Palm Beach: undergrad at Keiser", "start": "2022-08", "end": "2025-05", "confirm": true, "note": "Start month inferred from 'degree in under three years, May 2025'." },
+    { "place": "miami", "label": "Miami: working in commercial finance", "start": "2025-06", "end": "2026-09", "confirm": true, "note": "Moved from Miami to West Palm Beach in September 2026." },
+    { "place": "wpb_pba", "label": "West Palm Beach: MBA and current home", "start": "2026-09", "end": null }
+  ],
+
+  "timeline": [
+    {
+      "id": "nadderud", "type": "education", "area": "Education",
+      "title": "Upper secondary, Elite Sport Programme (Tennis)",
+      "org": "Nadderud videregående skole", "place": "baerum",
+      "start": "2019-08", "end": "2022-06", "confirm": true,
+      "details": ["Elite sport programme in tennis alongside academics", "GPA 4.9 / 6.0"]
+    },
+    {
+      "id": "coach", "type": "work", "area": "Coaching",
+      "title": "Tennis Coach",
+      "org": "Blommenholm Tennis Club", "place": "baerum",
+      "start": "2019-01", "end": "2020-12", "confirm": true,
+      "details": ["Coached junior players in group and private sessions", "Kept long-term relationships with players and parents"]
+    },
+    {
+      "id": "mapping-2021", "type": "work", "area": "Seasonal work",
+      "title": "Mapping Assistant (Accessibility Data Project)",
+      "org": "Oslofjordens Friluftsråd", "place": "asker",
+      "start": "2021-06", "end": "2021-08",
+      "details": ["Mapped and assessed hiking-trail accessibility for people with disabilities", "Collected distances, elevations and gradients in the field and turned them into digital overlay maps with GIS tools", "Work fed into public accessibility resources across the Oslofjord region"]
+    },
+    {
+      "id": "mapping-2022", "type": "work", "area": "Seasonal work",
+      "title": "Mapping Assistant (second summer)",
+      "org": "Oslofjordens Friluftsråd", "place": "asker",
+      "start": "2022-06", "end": "2022-08",
+      "details": ["Returned for a second summer on the same accessibility mapping project"]
+    },
+    {
+      "id": "keiser", "type": "education", "area": "Education",
+      "title": "B.A. Business Administration, Finance",
+      "org": "Keiser University", "place": "wpb_keiser",
+      "start": "2022-08", "end": "2025-05", "confirm": true,
+      "details": [
+        "Magna Cum Laude, GPA 3.77 / 4.00",
+        "Finished in under three years on a combined academic and athletic scholarship",
+        "Men's tennis (NAIA); NAIA National Champion, Men's Tennis",
+        "Coursework: Investments, Commercial Bank Management, Financial Decision Making & Planning, International Finance, Financial Policy & Strategy, Case Studies in Finance, Managerial Accounting, Project Management, Business Intelligence, Statistics, Intermediate Statistics, Management Information Systems"
+      ]
+    },
+    {
+      "id": "autoshow", "type": "project", "area": "Projects",
+      "title": "Keiser University Auto Show: sponsorship lead",
+      "org": "Keiser University", "place": "wpb_keiser",
+      "start": "2024-01", "end": "2024-12", "confirm": true,
+      "details": ["Led sponsorship outreach and wrote formal proposals, helping bring in 30+ automotive brands", "Designed promotional flyers and presented vehicles on show day"]
+    },
+    {
+      "id": "allinn-2024", "type": "work", "area": "Seasonal work",
+      "title": "Event Crew",
+      "org": "ALL-INN Festival", "place": "oslo",
+      "start": "2024-06", "end": "2024-06",
+      "details": ["Logistics and guest-facing operations at one of Norway's largest music festivals (100,000+ attendees)"]
+    },
+    {
+      "id": "allinn-2025", "type": "work", "area": "Seasonal work",
+      "title": "Event Crew (second summer)",
+      "org": "ALL-INN Festival", "place": "oslo",
+      "start": "2025-06", "end": "2025-06",
+      "details": ["Returned for a second festival season"]
+    },
+    {
+      "id": "bridge", "type": "work", "area": "Finance work",
+      "title": "Sales Broker, Commercial Finance (Independent Contractor)",
+      "org": "Bridge Capital / Hamilton Advance Inc.", "place": "miami",
+      "start": "2025-06", "end": "2026-06", "confirm": true,
+      "details": [
+        "Originated about $1M in small-business financing across 10 closed deals",
+        "Reviewed bank statements, cash flow and deposit patterns for 1,000+ applicants and checked documents against underwriting requirements",
+        "Explained terms, payment structures and closing documents to business owners in plain language",
+        "Coordinated clients, underwriters and funding partners with several deals open at once"
+      ]
+    },
+    {
+      "id": "nordlys", "type": "project", "area": "Projects",
+      "title": "NORDLYS: wealth-planning web app",
+      "org": "Personal project", "place": "wpb_pba",
+      "start": "2026-08", "end": "2026-09",
+      "details": ["Private-wealth planning and portfolio app: client profile, goals, risk questionnaire, model portfolios, Monte Carlo goal simulation, fee-impact comparison", "Built with AI (Grok Build Mode)"],
+      "links": ["https://clover-prairie-brave-heart.grok.me", "https://github.com/oskar-norborg/NORDLYS"]
+    },
+    {
+      "id": "pba", "type": "education", "area": "Education",
+      "title": "MBA, Business Analytics concentration",
+      "org": "Palm Beach Atlantic University, Rinker College of Business", "place": "wpb_pba",
+      "start": "2026-08", "end": "2027-07", "confirm": true,
+      "details": ["Expected finish Summer 2027; walks at the May 2027 ceremony", "Courses include Data Management (BUS 5733), Marketing Management (BUS 5053, PharmaSim brand-manager simulation), Data Visualization (CSC 5093)"]
+    },
+    {
+      "id": "command-center", "type": "project", "area": "Projects",
+      "title": "Investment Command Center",
+      "org": "Personal project, built with Claude Code", "place": "wpb_pba",
+      "start": "2026-09", "end": null,
+      "details": [
+        "Portfolio tracker that pulls daily closing prices and news for stocks on U.S. and Oslo exchanges and flags when one hits a preset buy or sell level",
+        "Runs automatically after each U.S. market close and publishes a report with prices, P&L and alerts to a private site",
+        "Over 1,000 automated tests; public demo with a sample portfolio"
+      ],
+      "links": ["https://oskar-norborg.github.io/command-center-demo"]
+    },
+    {
+      "id": "research-analyst", "type": "work", "area": "Finance work",
+      "title": "Investment Research Analyst, Part-Time",
+      "org": "Private Client (Attorney and Investor)", "place": "palm_beach",
+      "start": "2026-10", "end": "2026-12",
+      "_nda": "Never name the client, fund, SPV, broker or newsletter. Use only the wording below.",
+      "details": [
+        "Due diligence on private placement offerings: offering memoranda, subscription documents, fund terms, wire instructions and FINRA BrokerCheck records",
+        "Wrote memos on where offering documents contradicted the sales pitch; the client decided not to invest",
+        "Rebuilt a trust portfolio by tax lot and reconciled it to custodian statements; gave buy/sell/hold views with the tax cost of selling",
+        "Ran recurring PEG-based equity screens and wrote up results for the client's newsletter"
+      ]
+    },
+    {
+      "id": "clientreview", "type": "project", "area": "Projects",
+      "title": "ClientReview: quarterly client-review tool (demo)",
+      "org": "Personal project (fictional RIA \"Harbor Lane Wealth\")", "place": "wpb_pba",
+      "start": "2026-12", "end": null,
+      "details": ["Demo tool for quarterly client reviews at a fictional advisory firm; v2 in progress"]
+    },
+    {
+      "id": "alibi", "type": "project", "area": "Projects",
+      "title": "ALIBI: daily deduction puzzle game",
+      "org": "Personal project, built with Claude Code", "place": "wpb_pba",
+      "start": "2026-12", "end": null,
+      "details": ["One crime, a set of suspects, one lying witness, a new puzzle each day"]
+    },
+    {
+      "id": "portfolio", "type": "project", "area": "Investing",
+      "title": "Self-directed multi-asset portfolio",
+      "org": "Nordnet (Nordic and U.S. markets)", "place": null,
+      "start": null, "end": null, "confirm": true,
+      "details": ["Individual stocks and index funds across defense, seafood, technology, aerospace and biotech plus diversified funds", "DCF and comparables research; written thesis with buy, hold and sell levels for every holding and watchlist name"],
+      "note": "Start year unknown — ask Oskar. Do not show holdings or amounts."
+    }
+  ],
+
+  "skills": {
+    "_scale": "1 = first exposure, 2 = used it, 3 = regular use, 4 = strong / shipped real work, 5 = core strength. These are DRAFT levels inferred from when each skill shows up in his record — Oskar should adjust them.",
+    "years": [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
+    "series": [
+      { "skill": "Financial analysis & valuation",   "group": "Finance",  "levels": [0,0,0,1,2,3,3,4], "evidence": "Keiser finance coursework 2022–25; underwriting reviews 2025–26; PEG screens, DCF, private placement diligence 2026" },
+      { "skill": "Credit & cash-flow analysis",      "group": "Finance",  "levels": [0,0,0,0,1,1,3,4], "evidence": "Commercial Bank Management coursework; 1,000+ applicant reviews at Bridge Capital" },
+      { "skill": "Client communication & sales",     "group": "Client",   "levels": [1,2,2,2,2,3,4,4], "evidence": "Coaching juniors and parents 2019–20; festival guest ops; Auto Show sponsor outreach 2024; 10 closed deals 2025–26" },
+      { "skill": "Data & GIS mapping",               "group": "Data",     "levels": [0,0,2,2,2,2,2,3], "evidence": "GIS overlay maps 2021–22; Business Intelligence & Statistics coursework; MBA analytics 2026" },
+      { "skill": "Excel & financial modeling",       "group": "Data",     "levels": [1,1,2,2,3,3,3,4], "evidence": "Microsoft Office Specialist Excel (2019); deal structuring in Excel; tax-lot portfolio model 2026" },
+      { "skill": "Data visualization (Tableau etc.)","group": "Data",     "levels": [0,0,0,0,0,1,1,3], "evidence": "Business Intelligence coursework; CSC 5093 Data Visualization 2026" },
+      { "skill": "Building software with AI",        "group": "Building", "levels": [0,0,0,0,0,0,0,4], "evidence": "NORDLYS, Command Center (315+ commits, 1,000+ tests), ClientReview, ALIBI, SEC EDGAR tool (all 2026)" },
+      { "skill": "GitHub, CI & deployment",          "group": "Building", "levels": [0,0,0,0,0,0,0,3], "evidence": "GitHub Actions scans, Cloudflare Pages/Access, GitHub Pages demo (2026)" },
+      { "skill": "Project & event coordination",     "group": "Client",   "levels": [0,1,1,1,1,3,3,3], "evidence": "Festival crew 2024–25; Auto Show 2024; multi-party deal coordination" }
+    ]
+  },
+
+  "languages": [
+    { "name": "Norwegian", "level": "Native" },
+    { "name": "English",   "level": "Fluent" },
+    { "name": "Swedish",   "level": "Working proficiency" },
+    { "name": "Danish",    "level": "Working proficiency" },
+    { "name": "French",    "level": "School-level" }
+  ],
+
+  "certifications": [
+    { "name": "Microsoft Office Specialist: Excel and Word", "year": 2019 }
+  ],
+
+  "project_stats_command_center": {
+    "_note": "Measured 28 Nov – 1 Dec 2026; numbers keep growing. Pick one or two for the site, don't stack them.",
+    "first_commit": "2026-09-17",
+    "commits_on_main": 315,
+    "pull_requests_merged": 64,
+    "automated_tests": 1192,
+    "app_code_lines": 14201,
+    "weekday_closes_published": "46 of 46 (25 Sep – 27 Nov 2026)",
+    "markets": ["NYSE", "Nasdaq", "Oslo Børs"]
+  }
+}

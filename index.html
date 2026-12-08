@@ -3,20 +3,126 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visual Resume</title>
-  <link rel="stylesheet" href="/src/style.css" />
+  <title>Oskar Norborg · Visual Resume</title>
+  <meta name="description" content="Oskar Norborg's resume as data: a timeline, a map, skills over time and where the months went." />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header>
-    <h1 id="name"></h1>
-    <p id="headline"></p>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow" id="based"></p>
+      <h1 id="name"></h1>
+      <p class="tagline" id="tagline"></p>
+      <p class="intro">
+        I came to Florida from Norway on a combined academic and athletic scholarship.
+        I finished a B.A. in Finance at Keiser University in under three years, Magna Cum Laude, while playing college tennis.
+        Today I am in the online MBA in Business Analytics at Palm Beach Atlantic University and do part-time investment research for a private client.
+        I also build working software by directing AI tools.
+      </p>
+      <nav class="links" id="links" aria-label="Profiles and projects"></nav>
+    </div>
+    <nav class="section-nav" aria-label="Sections">
+      <div class="wrap">
+        <a href="#timeline">Timeline</a>
+        <a href="#map">Map</a>
+        <a href="#skills">Skills</a>
+        <a href="#time">Time</a>
+        <a href="#projects">Projects</a>
+      </div>
+    </nav>
   </header>
-  <main>
-    <section>
-      <h2>Timeline</h2>
-      <div id="timeline"></div>
+
+  <main class="wrap">
+    <section id="timeline" class="section">
+      <div class="section-head">
+        <p class="section-num">01</p>
+        <h2>Timeline</h2>
+        <p class="lede">School, sport and work since 2019, grouped by kind. Click any row to see the details.</p>
+      </div>
+      <div class="tl" id="tl"></div>
+    </section>
+
+    <section id="map" class="section">
+      <div class="section-head">
+        <p class="section-num">02</p>
+        <h2>Where I have lived and worked</h2>
+        <p class="lede">Two clusters about 7,500 km apart: the Oslo area and South Florida. The numbered pins are the places I have lived, in order.</p>
+      </div>
+      <div class="map-layout">
+        <div class="map-panel">
+          <div class="map-controls" role="group" aria-label="Map view">
+            <button type="button" data-view="all" aria-pressed="true">Both</button>
+            <button type="button" data-view="NO" aria-pressed="false">Norway</button>
+            <button type="button" data-view="US" aria-pressed="false">South Florida</button>
+          </div>
+          <div id="leaflet" class="leaflet-box" aria-label="Map of places lived and worked"></div>
+        </div>
+        <aside class="map-side">
+          <h3>Places lived</h3>
+          <ol class="res-list" id="res-list"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-head">
+        <p class="section-num">03</p>
+        <h2>Skills over time</h2>
+        <p class="lede">How each skill grew from 2019 to 2026, in four groups. Hover a point to see where the skill was used. Click a name in a legend to hide or show that line.</p>
+      </div>
+      <div class="skills-grid" id="skills-grid"></div>
+      <p class="note">Self-assessed levels. <span id="scale-key"></span></p>
+      <details class="data-table">
+        <summary>Show the skill levels as a table</summary>
+        <div id="skills-table"></div>
+      </details>
+    </section>
+
+    <section id="time" class="section">
+      <div class="section-head">
+        <p class="section-num">04</p>
+        <h2>Where the months went</h2>
+        <p class="lede">Months involved in each area. The areas overlap, since I worked and built projects while studying, so the bars add up to more than the calendar.</p>
+      </div>
+      <div class="time-layout">
+        <div class="chart-card">
+          <div class="chart-box chart-box--areas"><canvas id="areas-chart" aria-label="Months involved in each area" role="img"></canvas></div>
+        </div>
+        <div class="chart-card split-card">
+          <h3>Months lived in each country</h3>
+          <div id="country-split"></div>
+        </div>
+      </div>
+      <details class="data-table">
+        <summary>Show the months as a table</summary>
+        <div id="areas-table"></div>
+      </details>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <p class="section-num">05</p>
+        <h2>Projects</h2>
+        <p class="lede">Things I have built or led. The software was built by directing AI tools.</p>
+      </div>
+      <div class="projects" id="projects-grid"></div>
+      <div class="langs">
+        <h3>Languages</h3>
+        <ul id="langs"></ul>
+      </div>
     </section>
   </main>
-  <script type="module" src="/src/main.js"></script>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p id="contact"></p>
+      <p class="muted">Made for Data Visualization (CSC 5093), Palm Beach Atlantic University. All charts are drawn from one data file. Map data © OpenStreetMap contributors.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/chartjs/chart.umd.min.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
