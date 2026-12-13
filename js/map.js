@@ -61,7 +61,8 @@ export function renderMap(data) {
   // Views
   const bounds = (filter) => L.latLngBounds(data.places.filter(filter).map((p) => [p.lat, p.lng]));
   const views = {
-    all: () => map.fitBounds(bounds(() => true), { padding: [30, 30] }),
+    // Extra top padding keeps the pins clear of the caption under the view buttons.
+    all: () => map.fitBounds(bounds(() => true), { paddingTopLeft: [40, 140], paddingBottomRight: [40, 40] }),
     NO: () => map.fitBounds(bounds((p) => p.country === 'NO'), { padding: [70, 70], maxZoom: 11 }),
     US: () => map.fitBounds(bounds((p) => p.country === 'US'), { paddingTopLeft: [70, 80], paddingBottomRight: [70, 50], maxZoom: 10 }),
   };

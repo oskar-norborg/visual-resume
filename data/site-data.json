@@ -1,10 +1,4 @@
 {
-  "_meta": {
-    "about": "Structured data for Oskar Norborg's personal site (timeline, map, skills over time, time breakdown). Facts come from Oskar's Experience List and resumes (Dec 2026).",
-    "date_format": "YYYY-MM. 'end': null means ongoing (use today's date when computing).",
-    "confirm_flag": "Any field marked confirm:true is an inferred date. Oskar should check it before the site goes public.",
-    "coords_note": "Map pins are approximate city-level or campus-level coordinates. Never show a home address."
-  },
   "person": {
     "name": "Oskar Juel Norborg",
     "short_name": "Oskar Norborg",
@@ -18,8 +12,7 @@
       "nordlys_live": "https://clover-prairie-brave-heart.grok.me",
       "nordlys_repo": "https://github.com/oskar-norborg/NORDLYS"
     },
-    "email_public": "oskar.j.norborg@gmail.com",
-    "_privacy": "Leave phone number and street address off the site."
+    "email_public": "oskar.j.norborg@gmail.com"
   },
   "places": [
     {
@@ -84,31 +77,25 @@
       "place": "oslo",
       "label": "Oslo: home through high school",
       "start": "2019-08",
-      "end": "2022-06",
-      "confirm": true,
-      "note": "Shown as Oslo by request (Dec 2026). Start month is where the record begins; confirm end month."
+      "end": "2022-06"
     },
     {
       "place": "wpb_keiser",
       "label": "West Palm Beach: undergrad at Keiser",
       "start": "2022-08",
-      "end": "2025-05",
-      "confirm": true,
-      "note": "Start month inferred from 'degree in under three years, May 2025'."
+      "end": "2025-05"
     },
     {
       "place": "fort_lauderdale",
       "label": "Fort Lauderdale: working in commercial finance",
       "start": "2025-06",
-      "end": "2025-12",
-      "note": "Moved to Miami in January 2026 (confirmed Dec 2026)."
+      "end": "2025-12"
     },
     {
       "place": "miami",
       "label": "Miami: working in commercial finance",
       "start": "2026-01",
-      "end": "2026-06",
-      "note": "Moved to West Palm Beach in July 2026 (confirmed Dec 2026)."
+      "end": "2026-06"
     },
     {
       "place": "wpb_pba",
@@ -127,7 +114,6 @@
       "place": "baerum",
       "start": "2019-08",
       "end": "2022-06",
-      "confirm": true,
       "details": [
         "Elite sport programme in tennis alongside academics",
         "GPA 4.9 / 6.0"
@@ -142,7 +128,6 @@
       "place": "baerum",
       "start": "2019-01",
       "end": "2020-12",
-      "confirm": true,
       "details": [
         "Coached junior players in group and private sessions",
         "Kept long-term relationships with players and parents"
@@ -185,14 +170,12 @@
       "place": "wpb_keiser",
       "start": "2022-08",
       "end": "2025-05",
-      "confirm": true,
       "details": [
         "Magna Cum Laude, GPA 3.77 / 4.00",
         "Finished in under three years alongside a full athletic schedule, on a combined academic and athletic scholarship",
         "Men's tennis at a top-5 NAIA program; NAIA National Champions, Men's Tennis",
         "Coursework: Investments, Commercial Bank Management, Financial Decision Making & Planning, International Finance, Financial Policy & Strategy, Case Studies in Finance, Managerial Accounting, Project Management, Business Intelligence, Statistics, Intermediate Statistics, Management Information Systems"
-      ],
-      "_note_naia": "Older resume says 2025 national champions; year not confirmed, so no year is shown."
+      ]
     },
     {
       "id": "autoshow",
@@ -244,7 +227,6 @@
       "place": "miami",
       "start": "2025-06",
       "end": "2026-06",
-      "confirm": true,
       "details": [
         "Originated about $1M in small-business financing across 10 closed deals in my first year",
         "Ran the full pipeline, from prospecting to close, with several deals open at once",
@@ -280,7 +262,6 @@
       "place": "wpb_pba",
       "start": "2026-08",
       "end": "2027-07",
-      "confirm": true,
       "details": [
         "Maintaining a 4.0 GPA",
         "Online program; classes end with Summer 2027 Subterm A, and I walk at the May 2027 commencement",
@@ -303,7 +284,7 @@
         "Tracks my positions, a written thesis for each, buy and sell levels, and a watchlist",
         "A scan runs after every U.S. weekday close. It pulls prices and news from U.S. and Oslo exchanges and flags level hits",
         "Publishes a report with prices, P&L and alerts to a private site behind a login",
-        "Over 1,000 automated tests, a HUD-style interface, and a public demo with a model portfolio",
+        "1,192 automated tests, a HUD-style interface, and a public demo with a model portfolio",
         "Runs on GitHub Actions, with Cloudflare Pages and Access for the private site"
       ],
       "links": [
@@ -318,8 +299,7 @@
       "org": "Private Client (Attorney and Investor)",
       "place": "palm_beach",
       "start": "2026-10",
-      "end": "2026-12",
-      "_nda": "Never name the client, fund, SPV, broker or newsletter. Use only the wording below.",
+      "end": null,
       "details": [
         "Due diligence on private placement offerings: offering memoranda, subscription documents, fund terms, wire instructions and FINRA BrokerCheck records",
         "Wrote memos on where offering documents contradicted the sales pitch; the client decided not to invest",
@@ -370,8 +350,7 @@
         "I benchmark my own picks against simply buying more of the index",
         "A written thesis for every position and watchlist name, backed by DCF and comparables research",
         "Sectors: defense, seafood, technology, aerospace and biotech, plus diversified funds"
-      ],
-      "note": "Do not show holdings or amounts. Start year of investing is still open; Aug 2026 is when this portfolio setup starts on the site."
+      ]
     },
     {
       "id": "visual-resume",
@@ -392,7 +371,7 @@
     }
   ],
   "skills": {
-    "_scale": "1 = first exposure, 2 = used it, 3 = regular use, 4 = strong / shipped real work, 5 = core strength. These are DRAFT levels inferred from when each skill shows up in his record — Oskar should adjust them.",
+    "scale": "1 = first exposure, 2 = used it, 3 = regular use, 4 = strong / shipped real work, 5 = core strength",
     "years": [
       2019,
       2020,
@@ -443,11 +422,11 @@
           2,
           2,
           2,
-          3,
+          2,
           4,
           4
         ],
-        "evidence": "Coaching juniors and parents 2019–20; festival guest ops; Auto Show sponsor outreach 2024; 10 closed deals 2025–26"
+        "evidence": "Coaching juniors and parents 2019–20; festival guest ops; Auto Show sponsor outreach 2025; 10 closed deals 2025–26"
       },
       {
         "skill": "Data & GIS mapping",
@@ -533,11 +512,11 @@
           1,
           1,
           1,
-          3,
+          2,
           3,
           3
         ],
-        "evidence": "Festival crew 2024–25; Auto Show 2024; multi-party deal coordination"
+        "evidence": "Festival crew 2024–25; Auto Show 2025; multi-party deal coordination"
       }
     ]
   },
@@ -545,21 +524,8 @@
     {
       "value": "4.0",
       "label": "MBA GPA so far"
-    },
-    {
-      "value": "3.77",
-      "label": "Undergrad GPA"
-    },
-    {
-      "value": "10",
-      "label": "Financing deals closed"
-    },
-    {
-      "value": "1,192",
-      "label": "Tests in my Command Center"
     }
   ],
-  "_highlights_note": "Hero numbers. Countries lived in and languages are added from residences and languages.",
   "impact": [
     {
       "id": "deals",
@@ -651,7 +617,6 @@
     }
   ],
   "project_stats_command_center": {
-    "_note": "Measured 28 Nov – 1 Dec 2026; numbers keep growing. Pick one or two for the site, don't stack them.",
     "first_commit": "2026-09-17",
     "commits_on_main": 315,
     "pull_requests_merged": 64,
@@ -669,8 +634,7 @@
       "id": "edgar",
       "title": "SEC EDGAR data tool",
       "year": 2026,
-      "details": "An automated tool that downloads public company data from SEC EDGAR",
-      "_note": "Status and link still open."
+      "details": "An automated tool that downloads public company data from SEC EDGAR"
     }
   ],
   "tools": [
@@ -707,7 +671,6 @@
       "note": "Public demo and this site"
     }
   ],
-  "_tools_note": "AI coding tools are left off the site by request.",
   "investing": {
     "approach": "Core-satellite",
     "core": "Low-cost global index funds",
@@ -732,8 +695,7 @@
       "Diversified funds"
     ],
     "tickers_tracked": 20,
-    "theses": "A written thesis for every position and watchlist name",
-    "_privacy": "No holdings, weights or amounts. Do not invent a split between core and satellite."
+    "theses": "A written thesis for every position and watchlist name"
   },
   "story": [
     {
@@ -767,7 +729,7 @@
       "text": "MBA in Business Analytics and part-time investment research."
     }
   ],
-  "looking_for": "Wealth management (client-facing advisory) or a role building with AI tools.",
+  "looking_for": "A role building with AI tools, or wealth management (client-facing advisory).",
   "books": [
     {
       "title": "The Intelligent Investor",
@@ -865,9 +827,8 @@
       "shelf": "Fiction"
     }
   ],
-  "_books_note": "Shelf groupings are for the visual only. Currently reading is still open.",
   "skill_network": {
-    "_about": "Specific skills (outer ring) linked to the work, projects and courses that used them (inner ring). Only links stated in Oskar's records. A skill's dot size is its number of links; nothing is self-rated.",
+    "about": "Specific skills (outer ring) linked to the work, projects and courses that used them (inner ring). A skill's dot size is its number of links.",
     "groups": [
       {
         "name": "Finance",

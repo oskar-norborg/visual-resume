@@ -32,6 +32,7 @@
         <a href="#map">Map</a>
         <a href="#skills">Skills</a>
         <a href="#time">Time</a>
+        <a href="#flow">Flow</a>
         <a href="#projects">Projects</a>
         <a href="#investing">Investing</a>
         <a href="#shelf">Shelf</a>
@@ -74,7 +75,7 @@
       <div class="section-head">
         <p class="section-num"></p>
         <h2>Impact in numbers</h2>
-        <p class="lede">A few results from school, work and projects. Each dot is one unit of the number it sits under.</p>
+        <p class="lede">A few results from school, work and projects. The dots count each number; each card says what one dot stands for.</p>
       </div>
       <div class="impact-grid" id="impact-grid"></div>
     </section>
@@ -101,6 +102,7 @@
             <button type="button" data-view="NO" aria-pressed="false">Norway</button>
             <button type="button" data-view="US" aria-pressed="false">South Florida</button>
           </div>
+          <p class="map-hint">Norway and South Florida zoom in. Zoomed out, the gold pins group each region: 1 is Oslo, 2–5 are the Florida homes.</p>
           <div id="leaflet" class="leaflet-box" aria-label="Map of places lived and worked"></div>
         </div>
         <aside class="map-side">
@@ -154,7 +156,7 @@
       <div class="section-head">
         <p class="section-num"></p>
         <h2>Where the months went</h2>
-        <p class="lede">Months involved in each area. The areas overlap, since I worked and built projects while studying, so the bars add up to more than the calendar.</p>
+        <p class="lede">Months involved in each area up to today, with planned months hatched. The areas overlap, since I worked and built projects while studying, so the bars add up to more than the calendar.</p>
       </div>
       <div class="time-layout">
         <div class="chart-card">
@@ -168,6 +170,26 @@
       <details class="data-table">
         <summary>Show the months as a table</summary>
         <div id="areas-table"></div>
+      </details>
+    </section>
+
+    <section id="flow" class="section">
+      <div class="section-head">
+        <p class="section-num"></p>
+        <h2>How my time flowed</h2>
+        <p class="lede">Activity-months from each stage of my life, flowing into what I spent them on. A month counts once for each thing I was doing, so totals are higher than calendar months.</p>
+      </div>
+      <div class="chart-card sankey-card">
+        <p class="sankey-swipe" aria-hidden="true">Scroll sideways to follow the flow →</p>
+        <div class="sankey-scroll">
+          <div class="sankey-cols" aria-hidden="true"><span>Country</span><span>Life stage</span><span>Area</span></div>
+          <div class="chart-box chart-box--sankey"><canvas id="sankey-chart" role="img" aria-label="Sankey diagram: activity-months from each country, through each life stage, into each area"></canvas></div>
+        </div>
+        <p class="note">Activity-months up to today, counted per area like the chart above. Planned months are left out. Hover a flow for its activity-months.</p>
+      </div>
+      <details class="data-table">
+        <summary>Show as a table</summary>
+        <div id="sankey-table"></div>
       </details>
     </section>
 
@@ -216,6 +238,7 @@
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/chartjs/chart.umd.min.js"></script>
+  <script src="vendor/chartjs-sankey/chartjs-chart-sankey.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

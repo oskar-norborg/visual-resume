@@ -1,6 +1,6 @@
 // Skills over time as small multiples: one line chart per skill group,
 // so no chart has more than three lines.
-import { el, wrap, SERIES_COLORS } from './util.js';
+import { el, wrap, SERIES_COLORS, SERIES_POINTS } from './util.js';
 
 const LEVELS = ['None', 'First exposure', 'Used it', 'Regular use', 'Strong', 'Core strength'];
 
@@ -29,6 +29,7 @@ export function renderSkills(data) {
           evidence: s.evidence,
           borderColor: SERIES_COLORS[i],
           backgroundColor: SERIES_COLORS[i],
+          pointStyle: SERIES_POINTS[i],
           borderWidth: 2,
           pointRadius: 4,
           pointHoverRadius: 6,
@@ -54,7 +55,7 @@ export function renderSkills(data) {
           legend: {
             position: 'bottom',
             align: 'start',
-            labels: { boxWidth: 10, boxHeight: 10, useBorderRadius: true, borderRadius: 2, padding: 12 },
+            labels: { usePointStyle: true, pointStyleWidth: 12, boxHeight: 8, padding: 12 },
           },
           tooltip: {
             backgroundColor: '#1c2b3a',

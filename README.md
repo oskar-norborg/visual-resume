@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript. No build step.
 | `data/site-data.json` | **All facts.** Roles, places, residences, skills, the skill network, books, investing method. Edit this to update the site. |
 | `index.html` | Page structure and the short section texts |
 | `css/style.css` | All styling (ink and gold palette, print styles at the end) |
-| `js/main.js` | Loads the data and starts each section; list of dates still to confirm |
+| `js/main.js` | Loads the data and starts each section |
 | `js/header.js` | Hero, headline numbers, the "Now" panel, links |
 | `js/impact.js` | Big-number cards with one-dot-per-unit graphics |
 | `js/timeline.js` | Gantt-style timeline with expandable rows and "skills used" |
@@ -29,8 +29,6 @@ Plain HTML, CSS and JavaScript. No build step.
 | `tools/check-data.mjs` | Checks the data file before publishing |
 
 Adding a role, place, skill or book means editing the JSON only. The months chart and the "Now" panel are computed from `timeline[]` on each page load, so they stay current.
-
-Items marked `"confirm": true` in the JSON have inferred dates. They are listed in a `TODO confirm` comment at the top of `js/main.js` and in the browser console.
 
 ## Before you publish
 

@@ -7,7 +7,7 @@ export function renderTimeline(data, root) {
   const netSources = new Map((data.skill_network?.sources || []).map((s) => [s.id, s]));
   const sourceFor = (item) => netSources.get(item.id) || netSources.get(item.id.replace(/-\d{4}$/, ''));
   const dated = data.timeline.filter((d) => d.start);
-  const undated = data.timeline.filter((d) => !d.start); // TODO confirm: give these a start date
+  const undated = data.timeline.filter((d) => !d.start);
 
   const now = todayIdx();
   const firstYear = Math.floor(Math.min(...dated.map((d) => ym(d.start))) / 12);

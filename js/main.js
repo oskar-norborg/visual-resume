@@ -1,35 +1,21 @@
 // Entry point. Every section reads from data/site-data.json, so new roles,
 // places or skills only need a JSON edit.
-//
-// TODO confirm: these items have inferred dates (marked "confirm": true in the JSON).
-// Check them before the site is shared widely:
-//   residences: oslo (2019-08 to 2022-06), wpb_keiser (start 2022-08)
-//   timeline:   nadderud, coach (Jan 2019 to Dec 2020), keiser (start Aug 2022),
-//               bridge (start Jun 2025), pba (start Aug 2026)
-// The browser console also lists them on load (see logConfirmItems below).
 
 import { renderHeader } from './header.js';
 import { renderTimeline } from './timeline.js';
 import { renderMap } from './map.js';
 import { renderSkills } from './skills.js';
 import { renderBreakdown } from './breakdown.js';
+import { renderSankey } from './sankey.js';
 import { renderProjects } from './projects.js';
 import { renderImpact } from './impact.js';
 import { renderNetwork } from './network.js';
 import { numberSections, renderStory, renderTools, renderInvesting, renderShelf } from './extras.js';
 
-function logConfirmItems(data) {
-  const items = [...data.residences, ...data.timeline].filter((d) => d.confirm);
-  console.info(
-    `TODO confirm: ${items.length} items have inferred dates:`,
-    items.map((d) => d.id || d.place).join(', ')
-  );
-}
-
 // Cards fade up as they scroll into view. Skipped when the visitor prefers less motion.
 function setupReveal() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const targets = document.querySelectorAll('.section-head, .impact-card, .tl, .map-layout, .chart-card, .project, .net-layout, .chapter, .invest-card, .shelf-group');
+  const targets = document.querySelectorAll('.section-head, .impact-card, .tl, .map-layout, .chart-card, .project, .net-layout, .chapter, .invest-card, .shelf-group, .sankey-card');
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -80,11 +66,11 @@ async function init() {
   renderNetwork(data);
   renderSkills(data);
   renderBreakdown(data);
+  renderSankey(data);
   renderProjects(data);
   renderTools(data);
   renderInvesting(data);
   renderShelf(data);
-  logConfirmItems(data);
   setupReveal();
   setupActiveNav();
 }

@@ -9,7 +9,9 @@ export const TYPE_COLORS = {
   project: '#128a6f',
 };
 export const TYPE_LABELS = { education: 'Education', work: 'Work', project: 'Projects' };
-export const SERIES_COLORS = ['#2f6db3', '#b8561f', '#128a6f'];
+// Skill lines get their own colors (ink, violet, magenta) so blue, copper and green only ever mean type.
+export const SERIES_COLORS = ['#34414f', '#6a4ce2', '#c0407e'];
+export const SERIES_POINTS = ['circle', 'rect', 'triangle'];
 
 /** "2022-08" -> month index (months since year 0). */
 export const ym = (s) => {

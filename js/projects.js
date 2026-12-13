@@ -5,7 +5,6 @@ const FEATURED = 'command-center';
 
 export function renderProjects(data) {
   const grid = document.getElementById('projects-grid');
-  const stats = data.project_stats_command_center;
 
   // The portfolio has its own section ("How I invest"), so it is not repeated here.
   const projects = data.timeline
@@ -13,7 +12,7 @@ export function renderProjects(data) {
     .sort((a, b) => ym(b.start) - ym(a.start));
 
   const featured = projects.find((p) => p.id === FEATURED);
-  if (featured) grid.append(featuredCard(featured, stats));
+  if (featured) grid.append(featuredCard(featured));
 
   for (const p of projects.filter((p) => p !== featured)) {
     const [name, ...rest] = p.title.split(': ');
@@ -38,18 +37,12 @@ export function renderProjects(data) {
   );
 }
 
-function featuredCard(p, stats) {
-  const figures = stats ? [
-    [stats.automated_tests.toLocaleString('en-US'), 'automated tests'],
-    [stats.weekday_closes_published.split(' (')[0], 'weekday closes reported, Sep to Nov 2026'],
-    [stats.markets.length, `markets: ${stats.markets.join(', ')}`],
-  ] : [];
+function featuredCard(p) {
+  // The headline numbers live in the Impact section, so this card keeps to the description and the link.
   return el('article', { class: 'feature' },
     el('div', { class: 'feature-main' },
       el('p', { class: 'feature-k' }, el('span', { class: 'live-dot' }), `Featured project · ${fmtRange(p)}`),
       el('h3', { class: 'feature-title' }, p.title),
       el('ul', { class: 'feature-list' }, ...p.details.map((d) => el('li', {}, d))),
-      p.links ? el('p', { class: 'feature-links' }, ...p.links.map((u) => el('a', { class: 'btn btn--primary', href: u, target: '_blank', rel: 'noopener' }, 'Open the public demo ↗'))) : null),
-    el('div', { class: 'feature-side', 'aria-label': 'Project figures' },
-      ...figures.map(([n, l]) => el('div', { class: 'feature-stat' }, el('span', { class: 'feature-num' }, n), el('span', { class: 'feature-label' }, l)))));
+      p.links ? el('p', { class: 'feature-links' }, ...p.links.map((u) => el('a', { class: 'btn btn--primary', href: u, target: '_blank', rel: 'noopener' }, 'Open the public demo ↗'))) : null));
 }

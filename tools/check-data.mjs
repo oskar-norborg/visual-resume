@@ -11,14 +11,14 @@ const err = (m) => errors.push(m);
 const YM = /^\d{4}-(0[1-9]|1[0-2])$/;
 const ym = (s) => { const [y, m] = s.split('-').map(Number); return y * 12 + m - 1; };
 
-// Visible strings: everything except keys that start with "_" or are named "note".
+// Visible strings: everything except keys that start with "_".
 function visibleStrings(node, path = '') {
   const out = [];
   if (typeof node === 'string') out.push([path, node]);
   else if (Array.isArray(node)) node.forEach((v, i) => out.push(...visibleStrings(v, `${path}[${i}]`)));
   else if (node && typeof node === 'object') {
     for (const [k, v] of Object.entries(node)) {
-      if (k.startsWith('_') || k === 'note' || k === 'confirm') continue;
+      if (k.startsWith('_')) continue;
       out.push(...visibleStrings(v, path ? `${path}.${k}` : k));
     }
   }
@@ -70,3 +70,14 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`OK: ${d.timeline.length} timeline items, ${d.skill_network?.sources.length ?? 0} network sources, no rule broken.`);
+
+// 5. No internal notes in the public data file
+const internal = [];
+(function scan(n, path) {
+  if (Array.isArray(n)) n.forEach((v, i) => scan(v, `${path}[${i}]`));
+  else if (n && typeof n === 'object') for (const [k, v] of Object.entries(n)) {
+    if (k.startsWith('_') || (typeof v === 'boolean' && k !== 'one_day')) internal.push(`${path}.${k}`);
+    scan(v, `${path}.${k}`);
+  }
+})(d, 'data');
+if (internal.length) { console.log('ERROR: internal fields in public data: ' + internal.join(', ')); process.exit(1); }

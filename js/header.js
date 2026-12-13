@@ -24,8 +24,12 @@ export function renderHeader(data) {
 
   // Headline numbers: fixed highlights from the JSON plus two counted from the data.
   const countries = new Set(data.residences.map((r) => data.places.find((pl) => pl.id === r.place)?.country)).size;
+  // Years from the first timeline item to today, rounded to whole years.
+  const firstMonth = Math.min(...data.timeline.filter((t) => t.start).map((t) => ym(t.start)));
+  const years = Math.round((todayIdx() - firstMonth + 1) / 12);
   const stats = [
     ...(data.highlights || []),
+    { value: String(years), label: 'Years on the timeline' },
     { value: String(countries), label: 'Countries lived in' },
     { value: String(data.languages.length), label: 'Languages' },
   ];
